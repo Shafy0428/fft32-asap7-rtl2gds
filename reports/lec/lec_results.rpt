@@ -1,0 +1,160 @@
+# ============================================================================
+# Conformal LEC 25.20 results for FFT -- excerpts of the Conformal output
+#
+#   Run 1 (flat)        : golden = Genus intermediate (fv_map), revised = final netlist
+#   Run 2 (hierarchical): golden = RTL, revised = Genus intermediate (fv_map)
+#   Both runs use the verification information written by Genus (write_do_lec).
+# ============================================================================
+
+---- Run 1: fv_map vs final netlist (flat compare) ----
+
+// Command: report_unmapped_points -notmapped
+There is no unmapped point
+0
+// Command: add_compared_points -all
+// 2584 compared points added to compare list
+0
+// Command: compare
+================================================================================
+Compared points      PO     DFF       Total   
+--------------------------------------------------------------------------------
+Equivalent           33     2551      2584    
+================================================================================
+0
+
+---- Run 2: RTL vs fv_map (hierarchical compare, 15 module pairs) ----
+
+# Multiplier modules first reported aborts (24 and 19 points); 'analyze abort -compare'
+# resolved every one to Equivalent. Final module tally and top-level compare:
+
+Memory usage : 917.36  M bytes
+// Command: add_compared_points -all
+// 1291 compared points added to compare list
+0
+// Command: compare -noneq_stop 1  -threads 1,4
+// Compare will stop on the 1st non-equivalent point
+================================================================================
+Compared points      PO     DFF    BBOX      Total   
+--------------------------------------------------------------------------------
+Equivalent           33     1244   14        1291    
+================================================================================
+CPU time     : 5172.83 seconds
+Elapse time  : 1724    seconds
+
+0
+Processed 15 out of 15 module pairs	EQ: 15	NEQ: 0	ABORT: 0
+
+================================================================================
+Module Comparison Results
+--------------------------------------------------------------------------------
+Equivalent                     15
+--------------------------------------------------------------------------------
+Total                          15/15
+--------------------------------------------------------------------------------
+Hierarchical compare : Equivalent 
+================================================================================
+
+---- Verification report ----
+
+// Command: report_verification -hier -verbose
+================================================================================
+                            Verification Report
+--------------------------------------------------------------------------------
+Category                                                                  Count
+--------------------------------------------------------------------------------
+1. Non-standard modeling options used:                                      1
+     Tri-stated output:                                        checked
+     Revised X signals set to E:                               yes
+     Floating signals tied to Z:                               no *
+     Command "add clock" for clock-gating:                     not used
+     Internal I/O conversion disabled:                         no
+--------------------------------------------------------------------------------
+2. Incomplete verification:                                                 0
+     All primary outputs are mapped:                           yes
+     All reachable black boxes' inputs are mapped:             yes
+     Not-mapped DFF/DLAT is detected:                          no
+     All mapped points are added as compare points:            yes
+     All compared points are compared:                         yes
+     User added black box:                                     no
+     Black box mapped with different module name:              no
+     Empty module is not black boxed:                          no
+     Command "add ignore outputs" used:                        no
+     Always false constraints detected:                        no
+     Verified pin-equivalent outputs are unmapped:             no
+     Not-mapped user-specified verification point is detected: no
+--------------------------------------------------------------------------------
+3. User modification to design:                                             0
+     Change gate type:                                         no
+     Change wire:                                              no
+     Primary input added by user:                              no
+--------------------------------------------------------------------------------
+4. Conformal Constraint Designer clock domain crossing checks recommended:  0
+     FSM encoding:                                             not used
+     RTL5.1 Overlapped case items in parallel case statement:  not used
+     RTL5.4 Partial case items in full case statement:         not used
+     Multiple clocks in the design:                            no
+--------------------------------------------------------------------------------
+5. Design ambiguity:                                                        0
+     Duplicate module definition:                              no
+     Black box due to undefined cells:                         no
+     Golden design has abnormal ratio of unreachable gates:    no
+     Ratio of golden unreachable gates:                        3%
+     Revised design has abnormal ratio of unreachable gates:   no
+     Ratio of revised unreachable gates:                       3%
+     All primary input bus ordering is consistent:             yes
+     All primary output bus ordering is consistent:            yes
+     DFF/DLAT not compared due to disabled clock port(s):        0
+     Always X compared point is detected:                      not checked
+--------------------------------------------------------------------------------
+6. Compare Results:                                                        PASS
+     Total Equivalent modules  = 15
+================================================================================
+pass
+// Command: set_system_mode lec
+0
+// Command: write_compared_points noneq.compared_points.FFT.rtl.fv_map.tcl -class noneq -tclmode -replace
+0
+// Command: set lec_version_required "21.10100"
+21.10100
+// Command: if {$lec_version >= $lec_version_required} {
+//              analyze_nonequivalent -source_diagnosis
+//              report_nonequivalent_analysis > noneq.source_diag.FFT.rtl.fv_map.rpt
+//          }
+// Command: analyze_nonequivalent -source_diagnosis
+// Warning: Non-equivalent points do not exist.
+// Command: report_nonequivalent_analysis > noneq.source_diag.FFT.rtl.fv_map.rpt
+0
+// Command: report_test_vector -noneq > noneq.test_vector.FFT.rtl.fv_map.rpt
+0
+// Command: set_system_mode setup
+0
+// Command: write_verification_information
+
+---- Run summary ----
+
+|                  Conformal Version |25.20-p100 
+|                        Root Module |FFT 
+|                           CPU Time |5172 sec
+|                       Elapsed Time |1724 sec
+|                             Memory |917.38 MB
+|              Power Grid Comparison |N/A 
+|               Power Intent Compare |N/A 
+|           Supply Power Consistency |N/A 
+|        Retention Power Consistency |N/A 
+|             Compare Power Crossing |N/A 
+|                     LEC Comparison |PASS 
+|                 Flatten Comparison |PASS 
+|            Hierarchical Comparison |PASS 
+|                      Logfile Lines |3378 
+|                       Logfile Name |lec.log 
+|              Logfile Modified Time |Sat Oct 24 09:54:31 2026 
+|         Implementation Information |fv/FFT, fv/FFT 
+|       Set Verification Information |/path/to/fft32_7nm/fv_map_FFT_netlistv_db, /path/to/fft32_7nm/rtl_fv_map_db 
+|      Read Verification Information |N/A 
+|                   Analysis Elapsed |0.1 sec
+|                    Runtime / #Gate |0.01 sec
+|                Maximum Use Threads |4 
+|Matched back-to-back isolation cell |N/A 
+|            Time-consuming commands | 1. analyze datapath: 963s(55.86%) (execute 30 time(s))
+|                                    | 2. analyze abort: 608s(35.27%) (execute 15 time(s))
+|                                    | 3. compare: 124s(7.19%) (execute 16 time(s))
